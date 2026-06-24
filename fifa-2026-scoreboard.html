@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FIFA World Cup 2026 Scoreboard</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #0a0a0a; color: #ffffff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif; }
+    
+    .container { max-width: 100%; padding: 1.5rem 0; background: #0a0a0a; }
+    
+    .header { padding: 0 1.5rem 1.5rem; border-bottom: 1px solid #222; }
+    .header h1 { font-size: 24px; font-weight: 500; margin-bottom: 0.5rem; }
+    .header p { font-size: 13px; color: #999; }
+    
+    .tabs { display: flex; gap: 1px; padding: 0 1.5rem 1rem; border-bottom: 1px solid #222; }
+    .tab { padding: 0.5rem 1rem; background: transparent; border: none; color: #999; cursor: pointer; font-size: 13px; border-bottom: 2px solid transparent; transition: all 0.2s; }
+    .tab.active { color: #fff; border-bottom-color: #4f9ff0; }
+    .tab:hover { color: #ccc; }
+    
+    .content { padding: 1.5rem; }
+    .section { display: none; }
+    .section.active { display: block; }
+    
+    .match-card { background: #111; border: 1px solid #222; border-radius: 8px; padding: 1.25rem; margin-bottom: 1rem; display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.5rem; align-items: center; }
+    .match-card.live { border-color: #ff4444; box-shadow: 0 0 8px rgba(255,68,68,0.2); }
+    
+    .team { text-align: center; }
+    .team-name { font-size: 14px; font-weight: 500; margin-bottom: 0.5rem; color: #ddd; }
+    .team-flag { font-size: 28px; margin-bottom: 0.5rem; }
+    .team-score { font-size: 28px; font-weight: 500; color: #4f9ff0; }
+    
+    .match-info { text-align: center; }
+    .match-status { font-size: 11px; color: #999; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.5rem; }
+    .match-status.live { color: #ff4444; font-weight: 500; }
+    .match-time { font-size: 13px; color: #ccc; }
+    .match-date { font-size: 12px; color: #999; }
+    
+    .stage-label { padding: 0.5rem 1rem 1.5rem 0; }
+    .stage-label span { display: inline-block; background: #1a1a1a; color: #999; padding: 4px 12px; border-radius: 4px; font-size: 11px; text-transform: uppercase; }
+    
+    .empty-state { text-align: center; padding: 2rem 1rem; color: #666; }
+    .empty-state p { font-size: 14px; }
+    
+    .standings { padding: 1rem 0; }
+    .group-title { font-size: 13px; font-weight: 500; color: #999; text-transform: uppercase; margin: 1.5rem 0 1rem; padding: 0 0.5rem; }
+    
+    .table-wrapper { border: 1px solid #222; border-radius: 8px; overflow: hidden; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th { background: #1a1a1a; padding: 0.75rem; text-align: left; color: #999; font-weight: 500; border-bottom: 1px solid #222; text-transform: uppercase; }
+    td { padding: 0.75rem; border-bottom: 1px solid #222; color: #ddd; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover { background: #0f0f0f; }
+    
+    .team-cell { display: flex; align-items: center; gap: 8px; }
+    .flag { font-size: 14px; }
+    .num-col { text-align: center; width: 40px; color: #4f9ff0; }
+    
+    .about-content { padding: 1rem 0; }
+    .about-content h2 { font-size: 16px; margin-bottom: 1rem; }
+    .about-content p { color: #999; font-size: 13px; line-height: 1.6; margin-bottom: 1rem; }
+    .about-content h3 { font-size: 14px; margin: 1.5rem 0 0.75rem; color: #ddd; }
+    .about-content ul { color: #999; font-size: 13px; line-height: 1.8; padding-left: 1.5rem; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1>FIFA World Cup 2026</h1>
+    <p>USA • Canada • Mexico</p>
+  </div>
+  
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('schedule')">Schedule</button>
+    <button class="tab" onclick="switchTab('standings')">Standings</button>
+    <button class="tab" onclick="switchTab('about')">About</button>
+  </div>
+  
+  <div class="content">
+    
+    <!-- SCHEDULE TAB -->
+    <div id="schedule" class="section active"></div>
+    
+    <!-- STANDINGS TAB -->
+    <div id="standings" class="section"></div>
+    
+    <!-- ABOUT TAB -->
+    <div id="about" class="section">
+      <div class="about-content">
+        <h2>FIFA World Cup 2026</h2>
+        <p>The 2026 FIFA World Cup is hosted across the United States, Canada, and Mexico—the first time the tournament is held across three nations.</p>
+        
+        <h3>Tournament Format</h3>
+        <p>Expanded to 48 teams divided into 12 groups of 4. Top two teams from each group advance to the knockout stage.</p>
+        
+        <h3>Venues</h3>
+        <ul>
+          <li>🇺🇸 USA: 12 stadiums</li>
+          <li>🇨🇦 Canada: 2 stadiums</li>
+          <li>🇲🇽 Mexico: 2 stadiums</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================
+// EDIT THIS DATA SECTION TO UPDATE MATCHES & STANDINGS
+// ============================================
+
+const tournamentData = {
+  groups: {
+    'A': { name: 'Group A', teams: ['Argentina', 'France', 'Canada', 'Morocco'] },
+    'B': { name: 'Group B', teams: ['Brazil', 'Spain', 'Panama', 'Switzerland'] },
+    'C': { name: 'Group C', teams: ['Germany', 'England', 'Netherlands', 'Italy'] },
+    'D': { name: 'Group D', teams: ['Belgium', 'Portugal', 'Mexico', 'Czech Republic'] },
+    'E': { name: 'Group E', teams: ['France', 'Poland', 'Argentina', 'Australia'] },
+    'F': { name: 'Group F', teams: ['Uruguay', 'Denmark', 'Japan', 'Senegal'] }
+  },
+
+  teams: {
+    'Argentina': { flag: '🇦🇷', code: 'ARG' },
+    'France': { flag: '🇫🇷', code: 'FRA' },
+    'Canada': { flag: '🇨🇦', code: 'CAN' },
+    'Morocco': { flag: '🇲🇦', code: 'MAR' },
+    'Brazil': { flag: '🇧🇷', code: 'BRA' },
+    'Spain': { flag: '🇪🇸', code: 'ESP' },
+    'Panama': { flag: '🇵🇦', code: 'PAN' },
+    'Switzerland': { flag: '🇨🇭', code: 'SUI' },
+    'Germany': { flag: '🇩🇪', code: 'GER' },
+    'England': { flag: '🇬🇧', code: 'ENG' },
+    'Netherlands': { flag: '🇳🇱', code: 'NED' },
+    'Italy': { flag: '🇮🇹', code: 'ITA' },
+    'Belgium': { flag: '🇧🇪', code: 'BEL' },
+    'Portugal': { flag: '🇵🇹', code: 'POR' },
+    'Mexico': { flag: '🇲🇽', code: 'MEX' },
+    'Czech Republic': { flag: '🇨🇿', code: 'CZE' },
+    'Poland': { flag: '🇵🇱', code: 'POL' },
+    'Australia': { flag: '🇦🇺', code: 'AUS' },
+    'Uruguay': { flag: '🇺🇾', code: 'URU' },
+    'Denmark': { flag: '🇩🇰', code: 'DEN' },
+    'Japan': { flag: '🇯🇵', code: 'JPN' },
+    'Senegal': { flag: '🇸🇳', code: 'SEN' },
+    'USA': { flag: '🇺🇸', code: 'USA' }
+  },
+
+  // Status: 'live', 'completed', 'upcoming'
+  matches: [
+    {
+      group: 'A',
+      homeTeam: 'Argentina',
+      awayTeam: 'Canada',
+      homeScore: 2,
+      awayScore: 1,
+      status: 'completed',
+      date: 'Jun 24, 2026',
+      time: 'Full time'
+    },
+    {
+      group: 'A',
+      homeTeam: 'France',
+      awayTeam: 'Morocco',
+      homeScore: 3,
+      awayScore: 2,
+      status: 'completed',
+      date: 'Jun 23, 2026',
+      time: 'Full time'
+    },
+    {
+      group: 'B',
+      homeTeam: 'Brazil',
+      awayTeam: 'Panama',
+      homeScore: 4,
+      awayScore: 0,
+      status: 'completed',
+      date: 'Jun 21, 2026',
+      time: 'Full time'
+    },
+    {
+      group: 'B',
+      homeTeam: 'Spain',
+      awayTeam: 'Switzerland',
+      homeScore: 2,
+      awayScore: 2,
+      status: 'completed',
+      date: 'Jun 22, 2026',
+      time: 'Full time'
+    },
+    {
+      group: 'C',
+      homeTeam: 'Germany',
+      awayTeam: 'Netherlands',
+      homeScore: 1,
+      awayScore: 1,
+      status: 'live',
+      date: 'Jun 24, 2026',
+      time: '67\''
+    },
+    {
+      group: 'C',
+      homeTeam: 'England',
+      awayTeam: 'Italy',
+      homeScore: null,
+      awayScore: null,
+      status: 'upcoming',
+      date: 'Jun 25, 2026',
+      time: '18:00 UTC'
+    },
+    {
+      group: 'D',
+      homeTeam: 'Belgium',
+      awayTeam: 'Czech Republic',
+      homeScore: null,
+      awayScore: null,
+      status: 'upcoming',
+      date: 'Jun 25, 2026',
+      time: '20:00 UTC'
+    },
+    {
+      group: 'D',
+      homeTeam: 'Portugal',
+      awayTeam: 'Mexico',
+      homeScore: null,
+      awayScore: null,
+      status: 'upcoming',
+      date: 'Jun 26, 2026',
+      time: '14:00 UTC'
+    }
+  ],
+
+  // Group standings: [{ team, played, won, drawn, lost, gf, ga }]
+  standings: {
+    'A': [
+      { team: 'Argentina', played: 2, won: 2, drawn: 0, lost: 0, gf: 5, ga: 1 },
+      { team: 'France', played: 2, won: 1, drawn: 1, lost: 0, gf: 5, ga: 2 },
+      { team: 'Canada', played: 2, won: 0, drawn: 0, lost: 2, gf: 1, ga: 8 },
+      { team: 'Morocco', played: 0, won: 0, drawn: 0, lost: 0, gf: 0, ga: 0 }
+    ],
+    'B': [
+      { team: 'Brazil', played: 2, won: 2, drawn: 0, lost: 0, gf: 6, ga: 1 },
+      { team: 'Spain', played: 1, won: 0, drawn: 1, lost: 0, gf: 2, ga: 2 },
+      { team: 'Switzerland', played: 1, won: 0, drawn: 1, lost: 0, gf: 2, ga: 2 },
+      { team: 'Panama', played: 1, won: 0, drawn: 0, lost: 1, gf: 0, ga: 4 }
+    ],
+    'C': [
+      { team: 'Germany', played: 1, won: 0, drawn: 1, lost: 0, gf: 1, ga: 1 },
+      { team: 'Netherlands', played: 1, won: 0, drawn: 1, lost: 0, gf: 1, ga: 1 },
+      { team: 'England', played: 0, won: 0, drawn: 0, lost: 0, gf: 0, ga: 0 },
+      { team: 'Italy', played: 0, won: 0, drawn: 0, lost: 0, gf: 0, ga: 0 }
+    ]
+  }
+};
+
+// ============================================
+// RENDERING FUNCTIONS (Do not edit below)
+// ============================================
+
+function renderSchedule() {
+  let html = '';
+  const groupedMatches = {};
+
+  // Group matches by group
+  tournamentData.matches.forEach(match => {
+    if (!groupedMatches[match.group]) groupedMatches[match.group] = [];
+    groupedMatches[match.group].push(match);
+  });
+
+  // Render by group
+  Object.keys(groupedMatches).sort().forEach(groupKey => {
+    const groupName = tournamentData.groups[groupKey].name;
+    html += `<div class="stage-label"><span>${groupName}</span></div>`;
+
+    groupedMatches[groupKey].forEach(match => {
+      const isLive = match.status === 'live';
+      const homeTeam = tournamentData.teams[match.homeTeam];
+      const awayTeam = tournamentData.teams[match.awayTeam];
+      
+      const homeScore = match.homeScore !== null ? match.homeScore : '-';
+      const awayScore = match.awayScore !== null ? match.awayScore : '-';
+      
+      const statusClass = isLive ? 'live' : '';
+      const statusText = match.status === 'completed' ? 'Final' : match.status === 'live' ? 'Live' : 'TBD';
+      const statusDisplay = match.status === 'live' ? '● Live' : statusText;
+
+      html += `
+        <div class="match-card ${isLive ? 'live' : ''}">
+          <div class="team">
+            <div class="team-flag">${homeTeam.flag}</div>
+            <div class="team-name">${match.homeTeam}</div>
+            <div class="team-score">${homeScore}</div>
+          </div>
+          <div class="match-info">
+            <div class="match-status ${statusClass}">${statusDisplay}</div>
+            <div class="match-time">${match.time}</div>
+            <div class="match-date">${match.date}</div>
+          </div>
+          <div class="team">
+            <div class="team-flag">${awayTeam.flag}</div>
+            <div class="team-name">${match.awayTeam}</div>
+            <div class="team-score">${awayScore}</div>
+          </div>
+        </div>
+      `;
+    });
+  });
+
+  document.getElementById('schedule').innerHTML = html;
+}
+
+function renderStandings() {
+  let html = `<div class="standings">`;
+
+  Object.keys(tournamentData.standings).sort().forEach(groupKey => {
+    const groupName = tournamentData.groups[groupKey].name;
+    const teams = tournamentData.standings[groupKey];
+
+    html += `<div class="group-title">${groupName}</div>`;
+    html += `<div class="table-wrapper">`;
+    html += `
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 50%;">Team</th>
+            <th class="num-col">P</th>
+            <th class="num-col">W</th>
+            <th class="num-col">D</th>
+            <th class="num-col">L</th>
+            <th class="num-col">GD</th>
+            <th class="num-col">Pts</th>
+          </tr>
+        </thead>
+        <tbody>
+    `;
+
+    teams.forEach((t, idx) => {
+      const teamInfo = tournamentData.teams[t.team];
+      const gd = t.gf - t.ga;
+      const pts = (t.won * 3) + (t.drawn * 1);
+      
+      html += `
+        <tr ${idx === 0 ? 'style="border-top: 1px solid #2a2a2a;"' : ''}>
+          <td><div class="team-cell"><span class="flag">${teamInfo.flag}</span> ${t.team}</div></td>
+          <td class="num-col">${t.played}</td>
+          <td class="num-col">${t.won}</td>
+          <td class="num-col">${t.drawn}</td>
+          <td class="num-col">${t.lost}</td>
+          <td class="num-col">${gd > 0 ? '+' : ''}${gd}</td>
+          <td class="num-col"><strong>${pts}</strong></td>
+        </tr>
+      `;
+    });
+
+    html += `</tbody></table></div>`;
+  });
+
+  html += `</div>`;
+  document.getElementById('standings').innerHTML = html;
+}
+
+function switchTab(tabName) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(tabName).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// Initialize on page load
+document.addEventListener('DOMContentLoaded', function() {
+  renderSchedule();
+  renderStandings();
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,120 @@
+{
+  "groups": {
+    "A": { "name": "Group A", "teams": ["Argentina", "France", "Canada", "Morocco"] },
+    "B": { "name": "Group B", "teams": ["Brazil", "Spain", "Panama", "Switzerland"] },
+    "C": { "name": "Group C", "teams": ["Germany", "England", "Netherlands", "Italy"] },
+    "D": { "name": "Group D", "teams": ["Belgium", "Portugal", "Mexico", "Czech Republic"] },
+    "E": { "name": "Group E", "teams": ["France", "Poland", "Argentina", "Australia"] },
+    "F": { "name": "Group F", "teams": ["Uruguay", "Denmark", "Japan", "Senegal"] }
+  },
+
+  "teams": {
+    "Argentina": { "flag": "🇦🇷", "code": "ARG" },
+    "France": { "flag": "🇫🇷", "code": "FRA" },
+    "Canada": { "flag": "🇨🇦", "code": "CAN" },
+    "Morocco": { "flag": "🇲🇦", "code": "MAR" },
+    "Brazil": { "flag": "🇧🇷", "code": "BRA" },
+    "Spain": { "flag": "🇪🇸", "code": "ESP" },
+    "Panama": { "flag": "🇵🇦", "code": "PAN" },
+    "Switzerland": { "flag": "🇨🇭", "code": "SUI" },
+    "Germany": { "flag": "🇩🇪", "code": "GER" },
+    "England": { "flag": "🇬🇧", "code": "ENG" },
+    "Netherlands": { "flag": "🇳🇱", "code": "NED" },
+    "Italy": { "flag": "🇮🇹", "code": "ITA" },
+    "Belgium": { "flag": "🇧🇪", "code": "BEL" },
+    "Portugal": { "flag": "🇵🇹", "code": "POR" },
+    "Mexico": { "flag": "🇲🇽", "code": "MEX" },
+    "Czech Republic": { "flag": "🇨🇿", "code": "CZE" },
+    "Poland": { "flag": "🇵🇱", "code": "POL" },
+    "Australia": { "flag": "🇦🇺", "code": "AUS" },
+    "Uruguay": { "flag": "🇺🇾", "code": "URU" },
+    "Denmark": { "flag": "🇩🇰", "code": "DEN" },
+    "Japan": { "flag": "🇯🇵", "code": "JPN" },
+    "Senegal": { "flag": "🇸🇳", "code": "SEN" },
+    "USA": { "flag": "🇺🇸", "code": "USA" }
+  },
+
+  "matches": [
+    {
+      "group": "A",
+      "homeTeam": "Argentina",
+      "awayTeam": "Canada",
+      "homeScore": 2,
+      "awayScore": 1,
+      "status": "completed",
+      "date": "Jun 24, 2026",
+      "time": "Full time"
+    },
+    {
+      "group": "A",
+      "homeTeam": "France",
+      "awayTeam": "Morocco",
+      "homeScore": 3,
+      "awayScore": 2,
+      "status": "completed",
+      "date": "Jun 23, 2026",
+      "time": "Full time"
+    },
+    {
+      "group": "B",
+      "homeTeam": "Brazil",
+      "awayTeam": "Panama",
+      "homeScore": 4,
+      "awayScore": 0,
+      "status": "completed",
+      "date": "Jun 21, 2026",
+      "time": "Full time"
+    },
+    {
+      "group": "B",
+      "homeTeam": "Spain",
+      "awayTeam": "Switzerland",
+      "homeScore": 2,
+      "awayScore": 2,
+      "status": "completed",
+      "date": "Jun 22, 2026",
+      "time": "Full time"
+    },
+    {
+      "group": "C",
+      "homeTeam": "Germany",
+      "awayTeam": "Netherlands",
+      "homeScore": 1,
+      "awayScore": 1,
+      "status": "live",
+      "date": "Jun 24, 2026",
+      "time": "67'"
+    },
+    {
+      "group": "C",
+      "homeTeam": "England",
+      "awayTeam": "Italy",
+      "homeScore": null,
+      "awayScore": null,
+      "status": "upcoming",
+      "date": "Jun 25, 2026",
+      "time": "18:00 UTC"
+    }
+  ],
+
+  "standings": {
+    "A": [
+      { "team": "Argentina", "played": 2, "won": 2, "drawn": 0, "lost": 0, "gf": 5, "ga": 1 },
+      { "team": "France", "played": 2, "won": 1, "drawn": 1, "lost": 0, "gf": 5, "ga": 2 },
+      { "team": "Canada", "played": 2, "won": 0, "drawn": 0, "lost": 2, "gf": 1, "ga": 8 },
+      { "team": "Morocco", "played": 0, "won": 0, "drawn": 0, "lost": 0, "gf": 0, "ga": 0 }
+    ],
+    "B": [
+      { "team": "Brazil", "played": 2, "won": 2, "drawn": 0, "lost": 0, "gf": 6, "ga": 1 },
+      { "team": "Spain", "played": 1, "won": 0, "drawn": 1, "lost": 0, "gf": 2, "ga": 2 },
+      { "team": "Switzerland", "played": 1, "won": 0, "drawn": 1, "lost": 0, "gf": 2, "ga": 2 },
+      { "team": "Panama", "played": 1, "won": 0, "drawn": 0, "lost": 1, "gf": 0, "ga": 4 }
+    ],
+    "C": [
+      { "team": "Germany", "played": 1, "won": 0, "drawn": 1, "lost": 0, "gf": 1, "ga": 1 },
+      { "team": "Netherlands", "played": 1, "won": 0, "drawn": 1, "lost": 0, "gf": 1, "ga": 1 },
+      { "team": "England", "played": 0, "won": 0, "drawn": 0, "lost": 0, "gf": 0, "ga": 0 },
+      { "team": "Italy", "played": 0, "won": 0, "drawn": 0, "lost": 0, "gf": 0, "ga": 0 }
+    ]
+  }
+}
